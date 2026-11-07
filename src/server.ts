@@ -11,10 +11,11 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { createHmac, timingSafeEqual, createHash } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
+import { isDbConfigured, findActiveUserByNick } from './db/user.repository';
 import pino from 'pino';
 import pretty from 'pino-pretty';
 import { Writable } from 'node:stream';
@@ -108,6 +109,23 @@ const angularApp = new AngularNodeAppEngine();
 
 app.use(express.json());
 
+// On Vercel the filesystem is read-only/ephemeral, so endpoints that write
+// content to disk cannot work there. Edit locally, commit and redeploy instead.
+const READ_ONLY_FS = !!process.env['VERCEL'];
+const FS_WRITE_ROUTES = [
+  { method: 'PUT',    path: '/api/blog/save' },
+  { method: 'DELETE', path: '/api/blog/delete' },
+  { method: 'POST',   path: '/api/blog/new' },
+  { method: 'PUT',    path: '/api/cv/section' },
+];
+app.use((req, res, next) => {
+  if (READ_ONLY_FS && FS_WRITE_ROUTES.some(r => r.method === req.method && r.path === req.path)) {
+    res.status(501).json({ error: 'Editing is only available in local development. Commit your changes and redeploy.' });
+    return;
+  }
+  next();
+});
+
 const CV_CONTEXT = {
   name: 'Carlos Esteban Peña',
   title: 'Senior Software Engineer & Scrum Team Manager',
@@ -195,7 +213,7 @@ const CV_CONTEXT = {
 
 // ── Auth endpoints ────────────────────────────────────────────────────────────
 
-app.post('/api/auth/login', (req, res) => {
+app.post('/api/auth/login', async (req, res) => {
   const ip = (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0].trim() ?? req.socket.remoteAddress ?? 'unknown';
 
   if (!checkRateLimit(ip)) {
@@ -206,14 +224,34 @@ app.post('/api/auth/login', (req, res) => {
 
   const { username, password } = req.body as { username?: string; password?: string };
 
-  const storedUserHash = sha256(process.env['ADMIN_USERNAME'] ?? '');
-  const storedPassHash = Buffer.from(process.env['ADMIN_PASSWORD_HASH'] ?? '', 'hex');
-
-  const incomingUserHash = sha256(username ?? '');
   const incomingPassHash = sha256(password ?? '');
+  let userMatch: boolean;
+  let passMatch: boolean;
+  let profile = 'ADMIN';
 
-  const userMatch = incomingUserHash.length === storedUserHash.length && timingSafeEqual(incomingUserHash, storedUserHash);
-  const passMatch = incomingPassHash.length === storedPassHash.length && timingSafeEqual(incomingPassHash, storedPassHash);
+  if (isDbConfigured()) {
+    // Authenticate against the `user` table (PASSWORD = SHA-256 hex of the password).
+    let dbUser;
+    try {
+      dbUser = username ? await findActiveUserByNick(username) : undefined;
+    } catch (err) {
+      authLog.error({ err }, 'Login failed — database error');
+      res.status(503).json({ error: 'Service unavailable' });
+      return;
+    }
+    // Always compare against something so response time doesn't reveal whether the user exists.
+    const storedPassHash = Buffer.from(dbUser?.PASSWORD ?? '', 'hex');
+    userMatch = !!dbUser;
+    passMatch = storedPassHash.length === incomingPassHash.length && timingSafeEqual(incomingPassHash, storedPassHash);
+    if (dbUser) profile = dbUser.PROFILE;
+  } else {
+    // Fallback when no database is configured: single admin from environment variables.
+    const storedUserHash = sha256(process.env['ADMIN_USERNAME'] ?? '');
+    const storedPassHash = Buffer.from(process.env['ADMIN_PASSWORD_HASH'] ?? '', 'hex');
+    const incomingUserHash = sha256(username ?? '');
+    userMatch = incomingUserHash.length === storedUserHash.length && timingSafeEqual(incomingUserHash, storedUserHash);
+    passMatch = incomingPassHash.length === storedPassHash.length && timingSafeEqual(incomingPassHash, storedPassHash);
+  }
 
   if (!userMatch || !passMatch) {
     authLog.warn({ ip, username }, 'Login failed — invalid credentials');
@@ -221,7 +259,7 @@ app.post('/api/auth/login', (req, res) => {
     return;
   }
 
-  const token = signToken({ sub: username, exp: Date.now() + 8 * 60 * 60 * 1000 });
+  const token = signToken({ sub: username, profile, exp: Date.now() + 8 * 60 * 60 * 1000 });
   authLog.info({ ip, username }, 'Login successful');
   res.json({ token });
 });
@@ -299,6 +337,33 @@ app.put('/api/blog/save', (req, res) => {
   res.json({ ok: true });
 });
 
+// ── Blog delete endpoint ──────────────────────────────────────────────────────
+
+app.delete('/api/blog/delete', (req, res) => {
+  const token = (req.headers['authorization'] ?? '').replace('Bearer ', '');
+  if (!verifyToken(token)) { blogLog.warn({}, 'Unauthorized delete attempt'); res.status(401).json({ error: 'Unauthorized' }); return; }
+
+  const { slug } = req.query as { slug?: string };
+  if (!slug) { res.status(400).json({ error: 'Missing slug' }); return; }
+
+  let deleted = 0;
+  for (const lang of ['en', 'es']) {
+    const filePath = findBlogFile(lang, slug);
+    if (filePath) { unlinkSync(filePath); deleted++; }
+  }
+
+  if (deleted === 0) { blogLog.warn({ slug }, 'Delete — post not found'); res.status(404).json({ error: 'Post not found' }); return; }
+
+  try {
+    execSync('node scripts/build-blog.mjs', { cwd: process.cwd(), stdio: 'pipe' });
+    blogLog.info({ slug, deleted }, 'Blog post deleted');
+  } catch (e) {
+    blogLog.error({ err: e, slug }, 'Blog rebuild failed after delete');
+    res.status(500).json({ error: 'Deleted but rebuild failed' }); return;
+  }
+  res.json({ ok: true });
+});
+
 // ── Blog new post endpoint ────────────────────────────────────────────────────
 
 app.post('/api/blog/new', (req, res) => {
@@ -311,7 +376,7 @@ app.post('/api/blog/new', (req, res) => {
   while (findBlogFile('en', slug) || findBlogFile('es', slug)) slug = `new-post-${++n}`;
 
   const filename = `${dateStr}-${slug}.md`;
-  const template = `---\ntitle: "New Post"\ndate: "${dateStr}"\ntags: []\nexcerpt: ""\ncoverImage: ""\npublished: false\nreadingTime: 1\n---\n# New Post\n\nStart writing here.\n`;
+  const template = `---\ntitle: ""\ndate: "${dateStr}"\ntags: []\nexcerpt: ""\ncoverImage: ""\npublished: true\nreadingTime: 1\n---\n`;
 
   for (const lang of ['en', 'es']) {
     writeFileSync(join(process.cwd(), 'content', 'blog', lang, filename), template, 'utf-8');
@@ -431,6 +496,39 @@ Rules:
     blogLog.error({ err, durationMs: Date.now() - t0 }, 'translate-diff API error');
     res.status(500).json({ error: 'Translation failed' });
   }
+});
+
+// ── CV section endpoint ───────────────────────────────────────────────────────
+
+app.put('/api/cv/section', (req, res) => {
+  const token = (req.headers['authorization'] ?? '').replace('Bearer ', '');
+  if (!verifyToken(token)) { res.status(401).json({ error: 'Unauthorized' }); return; }
+
+  const { section, items } = req.body as { section?: string; items?: unknown[] };
+  if (!['BOOKS', 'COURSES', 'SKILL_CATEGORIES'].includes(section ?? '') || !Array.isArray(items)) {
+    res.status(400).json({ error: 'Invalid request' }); return;
+  }
+
+  const i18nSrcDir  = join(process.cwd(), 'public', 'i18n');
+  const i18nDistDir = join(browserDistFolder, 'i18n');
+
+  for (const lang of ['en', 'es']) {
+    for (const dir of [i18nSrcDir, i18nDistDir]) {
+      const filePath = join(dir, `${lang}.json`);
+      if (!existsSync(filePath)) continue;
+      try {
+        const data = JSON.parse(readFileSync(filePath, 'utf-8'));
+        data['CV'][section!] = items;
+        writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf-8');
+      } catch (e) {
+        logger.error({ err: e, lang, section, dir }, 'CV section update failed');
+        res.status(500).json({ error: 'Failed to update CV section' }); return;
+      }
+    }
+  }
+
+  logger.info({ section, count: items.length }, 'CV section updated');
+  res.json({ ok: true });
 });
 
 // ── Chat endpoint ─────────────────────────────────────────────────────────────
