@@ -9,10 +9,6 @@ readingTime: 9
 ---
 # Vibe Coding: programación con agentes de IA
 
-esto es increíble
-
-pero muy increíble
-
 *Vibe coding* no se trata de escribir código a ciegas y esperar lo mejor. Se trata de colaborar con una IA que entiende tu base de código, sigue tus reglas, ejecuta herramientas reales y aprende el contexto de tu proyecto. Herramientas como **Claude Code**, **Gemini CLI**, **Cursor** y **OpenCode** están convirtiendo esa visión en realidad hoy.
 
 Este artículo explora las primitivas que hacen posible esa colaboración: agentes, habilidades, flujos de trabajo, reglas, sub-agentes, worktrees, MCP y los tres ámbitos de configuración.
@@ -26,8 +22,6 @@ El término, popularizado en 2025, describe un estilo de desarrollo donde el pro
 No es autocompletado avanzado. Es delegación con contexto.
 
 ---
-
- 
 
 ## Las herramientas principales
 
@@ -291,8 +285,6 @@ En lugar de pair programming con un humano, tienes un equipo de agentes especial
 | **Capas de config** | ✅ | Limitado | ✅ Parcial | ✅ |
 | **Código Abierto** | ❌ | ❌ | ❌ | ✅ |
 | **Mejor para** | Mejor agente de codificación autónoma / refactores de larga duración | Contexto masivo + código abierto + tier gratuito | Mejor experiencia IDE-nativa + flujo multi-modelo | Privacidad/auto-alojado/ecosistema abierto |
-
- 
 
 No hay respuesta universal. Claude Code brilla en proyectos con arquitectura compleja y equipos que quieren estandarizar cómo trabaja la IA. Gemini CLI gana cuando todo el contexto del repositorio cabe en un único prompt. Cursor es la mejor experiencia si no quieres salir del IDE. OpenCode si la privacidad es innegociable.
 

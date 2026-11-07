@@ -22,7 +22,7 @@ interface Column {
   selector: 'app-particle-bg',
   standalone: true,
   host: { class: 'absolute inset-0 pointer-events-none', 'aria-hidden': 'true' },
-  template: `<canvas style="width:100%;height:100%;display:block;"></canvas>`,
+  templateUrl: './particle-bg.component.html',
 })
 export class ParticleBgComponent implements OnDestroy {
   private canvas!: HTMLCanvasElement;
@@ -83,8 +83,9 @@ export class ParticleBgComponent implements OnDestroy {
     const h = this.canvas.height;
     const step = this.FONT_SIZE * 1.6;
 
-    // Dim previous frame
-    this.ctx.fillStyle = 'rgba(15, 23, 42, 0.18)';
+    // Dim previous frame (trail color adapts to theme)
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    this.ctx.fillStyle = isLight ? 'rgba(248, 250, 252, 0.22)' : 'rgba(15, 23, 42, 0.18)';
     this.ctx.fillRect(0, 0, w, h);
     this.ctx.font = `${this.FONT_SIZE}px 'JetBrains Mono', 'Fira Code', monospace`;
 

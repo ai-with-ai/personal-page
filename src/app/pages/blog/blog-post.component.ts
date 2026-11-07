@@ -1,5 +1,5 @@
 import { Component, inject, signal, OnInit, OnDestroy, computed, ViewChild, ElementRef, effect } from '@angular/core';
-import { RouterLink, ActivatedRoute } from '@angular/router';
+import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Editor } from '@tiptap/core';
@@ -23,11 +23,12 @@ import { switchMap } from 'rxjs';
   templateUrl: './blog-post.component.html',
 })
 export class BlogPostComponent implements OnInit, OnDestroy {
-  private blog  = inject(BlogService);
-  private route = inject(ActivatedRoute);
-  private http  = inject(HttpClient);
-  auth          = inject(AuthService);
-  private lang  = inject(LanguageService);
+  private blog   = inject(BlogService);
+  private route  = inject(ActivatedRoute);
+  private router = inject(Router);
+  private http   = inject(HttpClient);
+  auth           = inject(AuthService);
+  private lang   = inject(LanguageService);
 
   @ViewChild('editorRef') editorRef!: ElementRef<HTMLDivElement>;
 
@@ -44,6 +45,9 @@ export class BlogPostComponent implements OnInit, OnDestroy {
   showLangConfirm    = signal(false);
   translating        = signal(false);
   private originalMarkdown = signal<string>('');
+
+  showDeleteConfirm  = signal(false);
+  deleting           = signal(false);
 
   otherLangLabel   = computed(() => this.lang.current() === 'en' ? 'Spanish' : 'English');
   currentLangLabel = computed(() => this.lang.current() === 'en' ? 'English' : 'Spanish');
@@ -132,9 +136,6 @@ export class BlogPostComponent implements OnInit, OnDestroy {
         TableCell,
       ],
       content: markdown,
-      editorProps: {
-        attributes: { 'data-placeholder': 'Start writing…' },
-      },
     });
   }
 
@@ -184,6 +185,7 @@ export class BlogPostComponent implements OnInit, OnDestroy {
       this.editor = null;
       this.editMode.set(false);
       this.blog.reload();
+      this.router.navigate(['/blog', this.slug()]);
     };
 
     const onError = (err: any) => {
@@ -241,6 +243,7 @@ export class BlogPostComponent implements OnInit, OnDestroy {
       this.editor = null;
       this.editMode.set(false);
       this.blog.reload();
+      this.router.navigate(['/blog', this.slug()]);
     };
 
     const onError = (err: any) => {
@@ -274,5 +277,28 @@ export class BlogPostComponent implements OnInit, OnDestroy {
     this.editor = null;
     this.editMode.set(false);
     this.saveError.set('');
+  }
+
+  deletePost() {
+    this.showDeleteConfirm.set(true);
+  }
+
+  confirmDelete() {
+    this.deleting.set(true);
+    const headers = new HttpHeaders({ Authorization: `Bearer ${this.auth.getToken()}` });
+    this.http.delete<{ ok: boolean }>(
+      `/api/blog/delete?slug=${this.slug()}`,
+      { headers }
+    ).subscribe({
+      next: () => {
+        this.blog.reload();
+        this.router.navigate(['/blog']);
+      },
+      error: (err) => {
+        this.deleting.set(false);
+        this.showDeleteConfirm.set(false);
+        this.saveError.set(err?.error?.error ?? 'Delete failed');
+      },
+    });
   }
 }

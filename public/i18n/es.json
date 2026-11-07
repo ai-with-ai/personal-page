@@ -43,6 +43,8 @@
       "STATS_DESC": "Herramienta de estadísticas de fútbol europeo con más de 500,000 eventos (goles, minutos, tarjetas). Stats totalmente personalizables por partido y usuario.",
       "PORTFOLIO_TITLE": "Portfolio IA — Este sitio",
       "PORTFOLIO_DESC": "Portfolio personal con chat basado en Claude API entrenado con mi CV real, animaciones GSAP y SSR con Angular 21.",
+      "CONTABILIDAD_TITLE": "Contabilidad",
+      "CONTABILIDAD_DESC": "Aplicación de contabilidad.",
       "MCO_TITLE": "MCO — Conduct Risk Platform",
       "MCO_DESC": "Plataforma SaaS de gestión de riesgo de conducta: Personal Trade Compliance, Third Party Risk Management y Trade Surveillance.",
       "PSA_TITLE": "PSA Peugeot — Web Apps",
@@ -89,7 +91,7 @@
           "Coaching del equipo en metodología Agile y adopción de buenas prácticas",
           "Diseño de diagramas UML para nuevas funcionalidades y propuesta de soluciones arquitectónicas",
           "Estimación de tiempos de desarrollo; colaboración con el PO en la gestión del backlog",
-          "Desarrollo: Java 8, Oracle, Spring, Bootstrap 3, Maven 3, Angular 12",
+          "Desarrollo: Java 21, Oracle, Spring, Bootstrap 3, Maven 3, Angular 12",
           "Construcción y mantenimiento de servicios web REST que securizan y enrutan peticiones entre servicios",
           "Testing con JUnit, Mockito y Selenium",
           "Mentorización de nuevos desarrolladores; redacción de documentación y guías de desarrollo"
@@ -132,25 +134,118 @@
       }
     ],
     "SKILL_CATEGORIES": [
-      { "name": "Backend", "skills": ["Java 8", "J2EE", "Spring MVC", "Spring Security", "Hibernate", "EJB", "Maven", "Struts 2"] },
-      { "name": "Web Services & APIs", "skills": ["REST", "SOAP", "JSON", "XML", "JSTL", "AJAX"] },
-      { "name": "Frontend", "skills": ["Angular 12", "jQuery", "Bootstrap", "HTML5", "CSS3", "GoogleChart"] },
-      { "name": "BBDD & Servidores", "skills": ["MySQL", "Oracle", "Tomcat", "JBoss", "GlassFish"] },
-      { "name": "Testing & Herramientas", "skills": ["JUnit", "Mockito", "Selenium", "Git", "SVN", "UML"] },
-      { "name": "Metodologías", "skills": ["Scrum", "Agile", "TDD", "Liderazgo de equipos", "Mentoring"] }
+      {
+        "name": "Backend",
+        "skills": [
+          "Java 21",
+          "Spring 6",
+          "Hibernate",
+          "EJB",
+          "Maven",
+          "Struts 2"
+        ]
+      },
+      {
+        "name": "Web Services & APIs",
+        "skills": [
+          "REST",
+          "SOAP",
+          "JSON",
+          "XML",
+          "JSTL",
+          "AJAX"
+        ]
+      },
+      {
+        "name": "Frontend",
+        "skills": [
+          "Angular 12",
+          "jQuery",
+          "Bootstrap",
+          "HTML5",
+          "CSS3",
+          "GoogleChart"
+        ]
+      },
+      {
+        "name": "Databases & Servers",
+        "skills": [
+          "MySQL",
+          "Oracle",
+          "Tomcat",
+          "JBoss",
+          "GlassFish"
+        ]
+      },
+      {
+        "name": "Testing & Tools",
+        "skills": [
+          "JUnit",
+          "Mockito",
+          "Selenium",
+          "Git",
+          "SVN",
+          "UML"
+        ]
+      },
+      {
+        "name": "Methodologies",
+        "skills": [
+          "Scrum",
+          "Agile",
+          "TDD",
+          "Team Leadership",
+          "Mentoring"
+        ]
+      }
     ],
     "LANGUAGES": [
-      { "language": "Español", "level": "Nativo" },
-      { "language": "Inglés", "level": "Fluido" },
-      { "language": "Italiano", "level": "Competente" }
+      {
+        "language": "Español",
+        "level": "Nativo"
+      },
+      {
+        "language": "Inglés",
+        "level": "Fluido"
+      },
+      {
+        "language": "Italiano",
+        "level": "Competente"
+      }
     ],
     "EDUCATION": [
-      { "degree": "Máster en Informática", "institution": "Universidad de Málaga", "location": "España", "year": "2008–2009" },
-      { "degree": "Año de intercambio — Informática", "institution": "Politecnico Leonardo da Vinci", "location": "Milán, Italia", "year": "2007–2008" },
-      { "degree": "Ingeniería Informática (5 años)", "institution": "Universidad de Málaga", "location": "España", "year": "2001–2007" }
+      {
+        "degree": "Máster en Informática",
+        "institution": "Universidad de Málaga",
+        "location": "España",
+        "year": "2008–2009"
+      },
+      {
+        "degree": "Año de intercambio — Informática",
+        "institution": "Politecnico Leonardo da Vinci",
+        "location": "Milán, Italia",
+        "year": "2007–2008"
+      },
+      {
+        "degree": "Ingeniería Informática (5 años)",
+        "institution": "Universidad de Málaga",
+        "location": "España",
+        "year": "2001–2007"
+      }
     ],
-    "BOOKS": ["Spring in Action 5", "The Clean Coder", "Clean Architecture", "Effective Java (Java 9)"],
-    "COURSES": ["Angular 12", "Spring Framework 5", "Java Persistence — Hibernate and JPA", "Scrum Fundamental"]
+    "BOOKS": [
+      "Spring in Action 5",
+      "The Clean Coder",
+      "Clean Architecture",
+      "Effective Java 9",
+      "97 Things Every Software Architect Should Know"
+    ],
+    "COURSES": [
+      "Angular 12",
+      "Spring Framework 5",
+      "Java Persistence — Hibernate and JPA",
+      "Scrum Fundamental"
+    ]
   },
   "CHAT": {
     "BADGE": "Powered by Claude AI",

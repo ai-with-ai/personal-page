@@ -1,0 +1,45 @@
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #818cf8, #f59e0b);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 100;
+  animation: reading-progress linear;
+  animation-timeline: scroll(root block);
+}
+
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+// Toolbar buttons — TipTap editor styles live in global styles.css
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: .375rem;
+  font-size: .8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  transition: background .15s, color .15s;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+
+  &:hover    { background: rgba(255, 255, 255, .07); color: #f1f5f9; }
+  &.is-active { background: rgba(99, 102, 241, .18); color: #818cf8; }
+}
+
+.tb-sep {
+  width: 1px;
+  height: 1.125rem;
+  background: rgba(255, 255, 255, .1);
+  margin: 0 .25rem;
+}
