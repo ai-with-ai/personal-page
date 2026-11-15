@@ -1,8 +1,7 @@
-import { Component, signal, computed, HostListener, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { filter, map } from 'rxjs';
+import { Component, signal, HostListener, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ACCOUNTING_URL } from '../../site';
 import { LanguageService } from '../../services/language.service';
 import { AuthService } from '../../services/auth.service';
 import { LogService } from '../../services/log.service';
@@ -26,25 +25,14 @@ export class NavbarComponent {
   themeSvc = inject(ThemeService);
   private router = inject(Router);
 
-  /** Current URL (path only), updated on every navigation. */
-  private url = toSignal(
-    this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url.split(/[?#]/)[0])),
-    { initialValue: this.router.url.split(/[?#]/)[0] },
-  );
+  readonly accountingUrl = ACCOUNTING_URL;
 
-  /** In the accounting area the public portfolio sections (Projects, Blog, CV) are not shown. */
-  inAccounting = computed(() => this.url().startsWith('/contabilidad'));
-
-  navLinks = computed(() => [
+  readonly navLinks = [
     { key: 'NAV.HOME',     path: '/' },
-    ...(this.inAccounting() ? [] : [
-      { key: 'NAV.PROJECTS', path: '/projects' },
-      { key: 'NAV.BLOG',     path: '/blog' },
-      { key: 'NAV.CV',       path: '/cv' },
-    ]),
-    ...(this.auth.isAuthenticated() ? [{ key: 'NAV.ACCOUNTING', path: '/contabilidad' }] : []),
-    ...(this.auth.isAuthenticated() && this.auth.getProfile() === 'ADMIN' ? [{ key: 'NAV.ADMIN', path: '/administracion' }] : []),
-  ]);
+    { key: 'NAV.PROJECTS', path: '/projects' },
+    { key: 'NAV.BLOG',     path: '/blog' },
+    { key: 'NAV.CV',       path: '/cv' },
+  ];
 
   toggleDropdown(event: MouseEvent) {
     event.stopPropagation();

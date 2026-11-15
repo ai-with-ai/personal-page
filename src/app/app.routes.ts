@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { adminGuard, authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -25,16 +24,6 @@ export const routes: Routes = [
   {
     path: 'chat',
     loadComponent: () => import('./pages/chat/chat.component').then(m => m.ChatComponent),
-  },
-  {
-    path: 'contabilidad',
-    canActivate: [authGuard],
-    loadComponent: () => import('./pages/accounting/accounting.component').then(m => m.AccountingComponent),
-  },
-  {
-    path: 'administracion',
-    canActivate: [adminGuard],
-    loadComponent: () => import('./pages/admin/admin.component').then(m => m.AdminComponent),
   },
   {
     path: 'access',

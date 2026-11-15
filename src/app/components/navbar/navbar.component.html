@@ -4,18 +4,15 @@
   [class.bg-surface]="scrolled()"
   [class.border-b]="scrolled()"
   [class.border-white/10]="scrolled()">
-  <!-- Accounting: same width and side padding as the page content (max 1920px, 1rem gutters), so the bar lines up with the table. -->
-  <nav class="mx-auto h-16 flex items-center justify-between" aria-label="Main navigation"
-       [class]="inAccounting() ? 'max-w-[1920px] px-4' : 'max-w-6xl px-6'">
+  <nav class="mx-auto h-16 flex items-center justify-between max-w-6xl px-6" aria-label="Main navigation">
 
     <a routerLink="/" class="font-bold text-xl text-white hover:text-primary-light transition-colors">
       &lt;Carlos /&gt;
     </a>
 
     <!-- Desktop links -->
-    <!-- Accounting: links sit on the left, right after the logo (auto right margin eats the free space). -->
-    <ul class="hidden md:flex items-center gap-8" role="list" [class.ml-10]="inAccounting()" [class.mr-auto]="inAccounting()">
-      @for (link of navLinks(); track link.key) {
+    <ul class="hidden md:flex items-center gap-8" role="list">
+      @for (link of navLinks; track link.key) {
         <li>
           <a
             [routerLink]="link.path"
@@ -23,6 +20,13 @@
             [routerLinkActiveOptions]="{ exact: link.path === '/' }"
             class="nav-link text-sm font-medium">
             {{ link.key | translate }}
+          </a>
+        </li>
+      }
+      @if (auth.isAuthenticated()) {
+        <li>
+          <a [href]="accountingUrl" target="_blank" rel="noopener" class="nav-link text-sm font-medium">
+            {{ 'NAV.ACCOUNTING' | translate }}
           </a>
         </li>
       }
@@ -178,7 +182,7 @@
   <!-- Mobile menu -->
   @if (mobileOpen()) {
     <div id="mobile-menu" class="md:hidden bg-surface-alt border-t border-white/10 px-6 py-4 space-y-3">
-      @for (link of navLinks(); track link.key) {
+      @for (link of navLinks; track link.key) {
         <a
           [routerLink]="link.path"
           (click)="mobileOpen.set(false)"
@@ -186,6 +190,12 @@
           [routerLinkActiveOptions]="{ exact: link.path === '/' }"
           class="nav-link block py-2 font-medium">
           {{ link.key | translate }}
+        </a>
+      }
+      @if (auth.isAuthenticated()) {
+        <a [href]="accountingUrl" target="_blank" rel="noopener" (click)="mobileOpen.set(false)"
+           class="nav-link block py-2 font-medium">
+          {{ 'NAV.ACCOUNTING' | translate }}
         </a>
       }
       <a routerLink="/chat" (click)="mobileOpen.set(false)"

@@ -53,6 +53,3 @@ src/tailwind.output.css
 
 # Local DB seeds containing credentials
 db/*.local.sql
-
-# Invoice attachments (personal accounting documents)
-/storage
