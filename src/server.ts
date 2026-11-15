@@ -16,6 +16,7 @@ import { execSync } from 'node:child_process';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
 import { signToken, verifyToken, verifyAdmin } from './auth/token';
+import { buildCvContext, readCvSection, resolveLang } from './chat/cv-context';
 import pino from 'pino';
 import pretty from 'pino-pretty';
 import { Writable } from 'node:stream';
@@ -102,91 +103,6 @@ app.use((req, res, next) => {
   }
   next();
 });
-
-const CV_CONTEXT = {
-  name: 'Carlos Esteban Peña',
-  title: 'Senior Software Engineer & Scrum Team Manager',
-  email: 'carlosestebanpena@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/carlos-esteban-pena',
-  personalProject: 'https://www.StatsForBetting.com',
-  summary: `Senior Software Engineer with 15+ years of experience building enterprise Java/Spring applications and leading Agile teams. Currently working at My Compliance Office (Dublin) as Senior Software Engineer and Scrum Team Manager, leading a 10+ member team. Expert in J2EE, Spring, Angular, REST services and databases (Oracle, MySQL). Multilingual: Spanish (native), English (fluent), Italian (competent).`,
-  experience: [
-    {
-      role: 'Senior Software Engineer & Scrum Team Manager',
-      company: 'My Compliance Office (MCO)',
-      location: 'Dublin, Ireland',
-      period: 'Sep 2016 – present',
-      description: 'MCO provides Conduct Risk software on a single platform integrating Personal Trade Compliance, Third Party Risk Management, and Trade Surveillance.',
-      highlights: [
-        'Lead and manage a team of 10+ engineers: inspire, mentor, and create a productive environment where team members own the product',
-        'Design UML diagrams for new functionality and provide architectural solutions',
-        'Coordinate sprints, retrospective meetings, and daily stand-ups as Scrum Master',
-        'Coach team members in Agile methodology and best practices',
-        'Estimate development time for all tasks and work with PO to handle backlogs',
-        'Development using Java 21, Oracle, Spring, Bootstrap 3, Maven 3, Angular 12',
-        'Build and maintain REST web services that secure and forward requests to other services',
-        'Mentoring new developers and writing documentation and coding guidelines',
-        'Testing with JUnit, Mockito, and Selenium',
-      ],
-    },
-    {
-      role: 'Personal Project Owner & Full Stack Developer',
-      company: 'StatsForBetting.com',
-      location: 'Remote',
-      period: 'Jan 2015 – present',
-      description: 'Stats tool based on the recent history of European football, hosting more than 500,000 events (goals, minutes, cards...). Customizable stats per game.',
-      highlights: [
-        'Full responsive design and deployment of the web application',
-        'Technologies: Spring 4 MVC, Spring Security, jQuery, JSTL, Hibernate, MySQL, JSON, Maven, i18n, GoogleChart, CSS, Bootstrap, Jsoup, AJAX',
-      ],
-    },
-    {
-      role: 'Software Engineer — 3 Projects (ALTEN)',
-      company: 'ALTEN',
-      location: 'Madrid, Spain',
-      period: 'Nov 2011 – Dec 2014',
-      highlights: [
-        'PSA Peugeot (Mar 2013 – Dec 2014): Web applications on Tomcat using J2EE, Oracle, Spring 3, Bootstrap3, Maven, jQuery, AJAX; SOAP & REST web services',
-        'Prisacom I+D+I / PRISA (Jun 2012 – Mar 2013): Payment gateway development (PayPal, Worldpay, BBVA TPV); shopping basket, checkout, order history; Tomcat & JBoss deployment',
-        'Telefónica I+D+I (Nov 2011 – Jun 2012): Concert ticket booking and live streaming platform; J2EE, EJB, Struts 2, Hibernate, RESTful services; SCRUM',
-      ],
-    },
-    {
-      role: 'Software Engineer',
-      company: 'CGI (Orange)',
-      location: 'Madrid, Spain',
-      period: 'Jun 2009 – Nov 2011',
-      highlights: [
-        'Main project: roaming calling charge system in Java, C, and shell scripts',
-        'Backend development with Java and Oracle',
-        'Web applications on GlassFish using J2EE, MySQL, Oracle, Unix, Hibernate, EJB 3.0, AJAX',
-        'Writing documentation and tutorials for developers and interns',
-      ],
-    },
-  ],
-  skills: {
-    backend: ['Java 8/J2EE', 'Spring MVC', 'Spring Security', 'Hibernate', 'EJB', 'Maven', 'Struts 2', 'REST & SOAP Web Services'],
-    frontend: ['Angular 12', 'jQuery', 'Bootstrap', 'JSTL', 'HTML5', 'CSS3', 'AJAX', 'JSON', 'XML'],
-    databases: ['MySQL', 'Oracle'],
-    servers: ['Tomcat', 'JBoss', 'GlassFish'],
-    tools: ['Git', 'SVN', 'UML', 'JUnit', 'Mockito', 'Selenium'],
-    methodologies: ['Scrum', 'Agile', 'TDD'],
-    other: ['i18n', 'GoogleChart API', 'Jsoup', 'Shell scripting'],
-  },
-  languages: [
-    { language: 'Spanish', level: 'Native' },
-    { language: 'English', level: 'Fluent' },
-    { language: 'Italian', level: 'Competent' },
-  ],
-  education: [
-    { degree: "Master's in Computer Science", institution: 'University of Malaga', location: 'Spain', year: '2008–2009' },
-    { degree: 'Exchange Year — Computer Science', institution: 'Polytechnic University Leonardo da Vinci', location: 'Milan, Italy', year: '2007–2008' },
-    { degree: 'Computer Science Engineering (5-year degree)', institution: 'University of Malaga', location: 'Spain', year: '2001–2007' },
-  ],
-  books: ['Spring in Action 5', 'The Clean Coder', 'Clean Architecture', 'Effective Java'],
-  courses: ['Angular 12', 'Spring Framework 5', 'Java Persistence — Hibernate and JPA', 'Scrum Fundamental'],
-  otherInfo: 'Final Degree Project: Mashup web application — a music search engine using external APIs (JSP, Struts, SAX, EJB 3.0, JavaScript, AJAX, RESTful services). Driver licence holder.',
-};
 
 // ── Auth endpoints ────────────────────────────────────────────────────────────
 
@@ -332,7 +248,7 @@ app.post('/api/blog/new', (req, res) => {
   while (findBlogFile('en', slug) || findBlogFile('es', slug)) slug = `new-post-${++n}`;
 
   const filename = `${dateStr}-${slug}.md`;
-  const template = `---\ntitle: ""\ndate: "${dateStr}"\ntags: []\nexcerpt: ""\ncoverImage: ""\npublished: true\nreadingTime: 1\n---\n`;
+  const template = `---\ntitle: ""\ndate: "${dateStr}"\ntags: []\nexcerpt: ""\ncoverImage: ""\npublished: false\nreadingTime: 1\n---\n`;
 
   for (const lang of ['en', 'es']) {
     writeFileSync(join(process.cwd(), 'content', 'blog', lang, filename), template, 'utf-8');
@@ -490,9 +406,10 @@ app.put('/api/cv/section', (req, res) => {
 // ── Chat endpoint ─────────────────────────────────────────────────────────────
 
 app.post('/api/chat', async (req, res) => {
-  const { message, history = [] } = req.body as {
+  const { message, history = [], lang } = req.body as {
     message: string;
     history?: { role: 'user' | 'assistant'; content: string }[];
+    lang?: unknown;
   };
 
   if (!message?.trim()) {
@@ -506,8 +423,16 @@ app.post('/api/chat', async (req, res) => {
     return;
   }
 
+  // Same source as the /cv page (and as the editor at PUT /api/cv/section), read on every request.
+  const cv = readCvSection(resolveLang(lang), [join(process.cwd(), 'public', 'i18n'), join(browserDistFolder, 'i18n')]);
+  if (!cv) {
+    chatLog.error({ lang }, 'CV data not found');
+    res.status(500).json({ error: 'CV data not available' });
+    return;
+  }
+
   const client = new Anthropic({ apiKey });
-  const cvText = JSON.stringify(CV_CONTEXT, null, 2);
+  const cvText = buildCvContext(cv);
 
   const systemPrompt = `Eres el asistente de IA del portfolio de Carlos Esteban Peña, un Senior Software Engineer con más de 15 años de experiencia.
 Tu función es responder preguntas sobre su experiencia profesional, habilidades, proyectos y formación, basándote EXCLUSIVAMENTE en estos datos de su CV:

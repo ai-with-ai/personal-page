@@ -246,7 +246,14 @@
       "Spring Framework 5",
       "Java Persistence — Hibernate and JPA",
       "Scrum Fundamental"
-    ]
+    ],
+    "CONTACT": {
+      "NAME": "Carlos Esteban Peña",
+      "EMAIL": "carlosestebanpena@gmail.com",
+      "LINKEDIN": "https://www.linkedin.com/in/carlos-esteban-pena",
+      "PERSONAL_PROJECT": "https://www.StatsForBetting.com"
+    },
+    "OTHER_INFO": "Proyecto Fin de Carrera: aplicación web mashup — un buscador de música que usa APIs externas (JSP, Struts, SAX, EJB 3.0, JavaScript, AJAX, servicios RESTful). Posee carnet de conducir."
   },
   "CHAT": {
     "BADGE": "Powered by Claude AI",

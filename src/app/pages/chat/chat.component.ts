@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { LanguageService } from '../../services/language.service';
 
 interface Message {
   id: number;
@@ -19,6 +20,7 @@ export class ChatComponent {
   suggestions = signal<string[]>([]);
   input = '';
   loading = signal(false);
+  private langSvc = inject(LanguageService);
 
   constructor(private translate: TranslateService) {
     this.translate.get('CHAT.SUGGESTIONS').subscribe((s: string[]) => {
@@ -52,7 +54,7 @@ export class ChatComponent {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, history }),
+        body: JSON.stringify({ message: text, history, lang: this.langSvc.current() }),
       });
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
