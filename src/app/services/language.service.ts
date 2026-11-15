@@ -13,7 +13,7 @@ export class LanguageService {
 
   init() {
     this.translate.addLangs(['es', 'en']);
-    this.translate.setDefaultLang('es');
+    this.translate.setFallbackLang('es');
 
     const saved = isPlatformBrowser(this.platformId)
       ? (localStorage.getItem('lang') as Lang | null)

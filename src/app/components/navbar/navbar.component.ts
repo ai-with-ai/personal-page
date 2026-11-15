@@ -1,5 +1,7 @@
-import { Component, signal, HostListener, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, Router } from '@angular/router';
+import { Component, signal, computed, HostListener, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
 import { AuthService } from '../../services/auth.service';
@@ -24,12 +26,25 @@ export class NavbarComponent {
   themeSvc = inject(ThemeService);
   private router = inject(Router);
 
-  navLinks = [
+  /** Current URL (path only), updated on every navigation. */
+  private url = toSignal(
+    this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url.split(/[?#]/)[0])),
+    { initialValue: this.router.url.split(/[?#]/)[0] },
+  );
+
+  /** In the accounting area the public portfolio sections (Projects, Blog, CV) are not shown. */
+  inAccounting = computed(() => this.url().startsWith('/contabilidad'));
+
+  navLinks = computed(() => [
     { key: 'NAV.HOME',     path: '/' },
-    { key: 'NAV.PROJECTS', path: '/projects' },
-    { key: 'NAV.BLOG',     path: '/blog' },
-    { key: 'NAV.CV',       path: '/cv' },
-  ];
+    ...(this.inAccounting() ? [] : [
+      { key: 'NAV.PROJECTS', path: '/projects' },
+      { key: 'NAV.BLOG',     path: '/blog' },
+      { key: 'NAV.CV',       path: '/cv' },
+    ]),
+    ...(this.auth.isAuthenticated() ? [{ key: 'NAV.ACCOUNTING', path: '/contabilidad' }] : []),
+    ...(this.auth.isAuthenticated() && this.auth.getProfile() === 'ADMIN' ? [{ key: 'NAV.ADMIN', path: '/administracion' }] : []),
+  ]);
 
   toggleDropdown(event: MouseEvent) {
     event.stopPropagation();

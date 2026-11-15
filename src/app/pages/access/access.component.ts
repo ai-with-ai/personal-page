@@ -15,7 +15,8 @@ export class AccessComponent {
 
   username     = '';
   password     = '';
-  loading      = signal(false);
+  remember     = false;
+  loading     = signal(false);
   error        = signal(false);
   showPassword = signal(false);
 
@@ -26,7 +27,7 @@ export class AccessComponent {
     this.loading.set(true);
     this.error.set(false);
 
-    this.auth.login(this.username, this.password).subscribe(result => {
+    this.auth.login(this.username, this.password, this.remember).subscribe(result => {
       this.loading.set(false);
       if (result.ok) {
         this.router.navigate(['/']);
