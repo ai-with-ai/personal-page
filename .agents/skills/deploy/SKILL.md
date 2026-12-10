@@ -70,7 +70,7 @@ In the Hostinger panel, create the website from the GitHub repository and choose
 | Package manager | `npm` |
 | Build command | `npm run build` |
 | Output directory | `dist` (as detected) |
-| Entry file | `dist/portfolio/server/server.mjs`. The log said `none` |
+| Entry file | `dist/personal-page/server/server.mjs`. The log said `none` |
 | Mode | The one that **runs** the app. `publish` only copies files to `public_html` as a static site, with no server, API or chat |
 
 > **Verified from the log:** field names and the broken values above. **[confirmar]:** the exact panel labels/options to change Application type, Runtime and Mode.
@@ -130,7 +130,7 @@ git push origin main
 
 | Symptom | Likely Cause | Fix |
 |---------|-------------|-----|
-| **503 and the build log says `Application type: not specified`, `Entry file: none`, `Mode: publish`** | Hostinger published `dist` as a static site and never started the Node server | Set Application type to Node.js, Entry file to `dist/portfolio/server/server.mjs`, and a mode that runs the app (see Step 2) |
+| **503 and the build log says `Application type: not specified`, `Entry file: none`, `Mode: publish`** | Hostinger published `dist` as a static site and never started the Node server | Set Application type to Node.js, Entry file to `dist/personal-page/server/server.mjs`, and a mode that runs the app (see Step 2) |
 | Build fails on Hostinger | Missing devDependencies or wrong Node version | Use `npm install` (not `--omit=dev`) and Node 22 |
 | Build OK but 503 / 502 with the entry file set | Server not listening (loaded by a wrapper, not run as main module) or wrong port | Set `pm_id=1`; make sure the app uses `PORT`; check the runtime log for `Server listening on` |
 | `Cannot find module 'lmdb'` warnings in the build | Only the Angular build cache could not start | Harmless, ignore |

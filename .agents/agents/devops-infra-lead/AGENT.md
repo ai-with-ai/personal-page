@@ -26,5 +26,5 @@ Infrastructure and DevOps specialist for the portfolio (`ai-with-ai/personal-pag
 
 - Hostinger website service with automatic deploy from GitHub (details marked **[confirmar]** in `deploy-hostinger`)
 - GitHub Actions (Ubuntu latest runners) only for CI, not for deploy
-- Node.js with npm; Angular 21 SSR behind Express (`npm run serve:ssr:portfolio`)
+- Node.js with npm; Angular 21 SSR behind Express (`npm run serve:ssr`)
 - The sibling app `ai-with-ai/accounting` has its own repo, deploy and secrets

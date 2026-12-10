@@ -153,7 +153,7 @@ npm test
 
 # Production build (for testing SSR locally)
 npm run build
-npm run serve:ssr:portfolio   # then open http://localhost:4000
+npm run serve:ssr   # then open http://localhost:4000
 ```
 
 ---

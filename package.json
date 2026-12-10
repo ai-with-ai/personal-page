@@ -1,5 +1,5 @@
 {
-  "name": "portfolio",
+  "name": "personal-page",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -10,7 +10,7 @@
     "tw:build": "npx @tailwindcss/cli -i ./tailwind.input.css -o ./src/tailwind.output.css",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:portfolio": "node dist/portfolio/server/server.mjs"
+    "serve:ssr": "node dist/personal-page/server/server.mjs"
   },
   "private": true,
   "packageManager": "npm@11.5.2",

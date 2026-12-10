@@ -27,7 +27,7 @@ Hostinger's website service builds and publishes the site every time the configu
    | Package manager | `npm` |
    | Build command | `npm run build` |
    | Output directory | `dist` |
-   | Entry file | `dist/portfolio/server/server.mjs` (the log said `none`) |
+   | Entry file | `dist/personal-page/server/server.mjs` (the log said `none`) |
    | Mode | One that runs the app, not `publish` (static copy to `public_html`) |
 
    A build log with `Application type: not specified`, `Entry file: none` and `Mode: publish` ends in a **503**: the site is published as static files and no server runs. **[confirmar]** the exact panel labels to change these three.

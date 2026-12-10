@@ -53,16 +53,16 @@ No hay MDX real: no existe dependencia de MDX, solo Markdown.
 | `npm run build` | Blog + Tailwind + `ng build` |
 | `npm run blog:build` | Solo el blog |
 | `npm test` | Tests |
-| `npm run serve:ssr:portfolio` | Ejecuta el build SSR (`dist/portfolio/server/server.mjs`, puerto `PORT` o 4000) |
+| `npm run serve:ssr` | Ejecuta el build SSR (`dist/personal-page/server/server.mjs`, puerto `PORT` o 4000) |
 
 ## Hosting
 
 | Entorno | Estado |
 |---------|--------|
 | Local | `npm start` en el puerto 4200 |
-| Hostinger | Producción en `wittybuilder.com`. Despliegue automático desde GitHub (rama `main`). Build `npm run build`; entry file `dist/portfolio/server/server.mjs`, tipo Node.js, runtime Node 22 (el panel autodetectó Bun y modo `publish`, que no arrancan el servidor). **[confirmar]** las opciones exactas del panel |
+| Hostinger | Producción en `wittybuilder.com`. Despliegue automático desde GitHub (rama `main`). Build `npm run build`; entry file `dist/personal-page/server/server.mjs`, tipo Node.js, runtime Node 22 (el panel autodetectó Bun y modo `publish`, que no arrancan el servidor). **[confirmar]** las opciones exactas del panel |
 
-Pendiente de limpiar tras migrar: `vercel.json`, `api/index.mjs` y la comprobación de `VERCEL` en `src/server.ts` (ver `CONTEXT.md` §2).
+Pendiente de limpiar tras migrar: la comprobación de `VERCEL` en `src/server.ts` (ver `CONTEXT.md` §2).
 
 No hay Docker ni CI propio en el repo. `.agents/workflows/` tiene plantillas de CI, pero no hay `.github/workflows` activo.
 
