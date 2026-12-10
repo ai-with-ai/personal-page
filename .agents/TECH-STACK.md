@@ -60,7 +60,7 @@ No hay MDX real: no existe dependencia de MDX, solo Markdown.
 | Entorno | Estado |
 |---------|--------|
 | Local | `npm start` en el puerto 4200 |
-| Hostinger | Producción en `wittybuilder.com`. Despliegue automático desde GitHub (rama `main`). Build `npm run build`; entry file `dist/personal-page/server/server.mjs`, tipo Node.js, runtime Node 22 (el panel autodetectó Bun y modo `publish`, que no arrancan el servidor). **[confirmar]** las opciones exactas del panel |
+| Hostinger | Producción en `wittybuilder.com`. Despliegue automático desde GitHub (rama `main`). Build `npm run build`; entry file `start.mjs` (preajuste Express), runtime Node 22 (el panel autodetectó Bun y modo `publish`, que no arrancan el servidor). **[confirmar]** las opciones exactas del panel |
 
 Pendiente de limpiar tras migrar: la comprobación de `VERCEL` en `src/server.ts` (ver `CONTEXT.md` §2).
 

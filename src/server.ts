@@ -511,6 +511,8 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
   app.listen(port, (error) => {
     if (error) throw error;
     logger.info({ port, env: process.env['NODE_ENV'] ?? 'development' }, `Server listening on http://localhost:${port}`);
+    const missingEnv = ['ANTHROPIC_API_KEY', 'JWT_SECRET', 'ADMIN_USERNAME', 'ADMIN_PASSWORD_HASH'].filter((k) => !process.env[k]);
+    if (missingEnv.length) logger.warn({ missingEnv }, 'Missing environment variables');
   });
 }
 
