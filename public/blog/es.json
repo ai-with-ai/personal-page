@@ -1,16 +1,5 @@
 [
   {
-    "slug": "new-post-12",
-    "title": "This Post is New",
-    "date": "2026-05-23",
-    "tags": [],
-    "excerpt": "",
-    "coverImage": "",
-    "published": true,
-    "readingTime": 1,
-    "html": "<p>The new Supoer Post</p>\n<p>with my table</p>\n<table>\n<thead>\n<tr>\n<th>1</th>\n<th>2</th>\n<th>3</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>4</td>\n<td>5</td>\n<td>6</td>\n</tr>\n<tr>\n<td>7</td>\n<td>8</td>\n<td>9</td>\n</tr>\n</tbody></table>\n"
-  },
-  {
     "slug": "evolution-of-ai",
     "title": "La Evolución de la IA: De los Sistemas Basados en Reglas a la Inteligencia Agéntica",
     "date": "2026-05-18",

@@ -1,16 +1,5 @@
 [
   {
-    "slug": "new-post-12",
-    "title": "",
-    "date": "2026-05-23",
-    "tags": [],
-    "excerpt": "",
-    "coverImage": "",
-    "published": true,
-    "readingTime": 1,
-    "html": "<p>The new Super Post</p>\n<p>with my table</p>\n<table>\n<thead>\n<tr>\n<th>1</th>\n<th>2</th>\n<th>3</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>4</td>\n<td>5</td>\n<td>6</td>\n</tr>\n<tr>\n<td>7</td>\n<td>8</td>\n<td>9</td>\n</tr>\n</tbody></table>\n"
-  },
-  {
     "slug": "evolution-of-ai",
     "title": "The Evolution of AI: From Rule-Based Systems to Agentic Intelligence",
     "date": "2026-05-18",
