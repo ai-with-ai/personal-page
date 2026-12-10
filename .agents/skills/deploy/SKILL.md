@@ -60,19 +60,24 @@ Full reference: `.agents/workflows/deploy-hostinger.md`.
 
 ### Step 2 — Connect Hostinger to GitHub (once)
 
-In the Hostinger panel, create the website/Node.js app from the GitHub repository and choose the branch. Use these settings **[confirmar los nombres de los campos]**:
+In the Hostinger panel, create the website from the GitHub repository and choose the branch. The build log shows these fields (names taken from a real build log on 2026-12-10):
 
-| Setting | Value |
-|---------|-------|
-| Repository / branch | `ai-with-ai/personal-page` · `main` |
-| Root directory | `/` (the repo root is the app) |
-| Node.js version | 22 (or the latest LTS Hostinger offers) |
-| Install command | `npm install` |
+| Field in the build log | Value to use |
+|------------------------|--------------|
+| Source | `github.com/ai-with-ai/personal-page`, branch `main` |
+| Application type | **Node.js**. The log said `not specified`, and then nothing runs |
+| Runtime | **Node** 22. The log auto-detected `Bun`; the code targets Node, so pick Node if the panel allows it |
+| Package manager | `npm` |
 | Build command | `npm run build` |
-| Start command | `npm run serve:ssr:portfolio` (runs `node dist/portfolio/server/server.mjs`) |
-| Port | Whatever Hostinger assigns, passed as `PORT` (the app reads `process.env.PORT`, default 4000) |
+| Output directory | `dist` (as detected) |
+| Entry file | `dist/portfolio/server/server.mjs`. The log said `none` |
+| Mode | The one that **runs** the app. `publish` only copies files to `public_html` as a static site, with no server, API or chat |
 
-The server only calls `listen` when the file is run directly (`isMainModule`) or `pm_id` is set. The start command above satisfies that; do not point Hostinger at a different entry file.
+> **Verified from the log:** field names and the broken values above. **[confirmar]:** the exact panel labels/options to change Application type, Runtime and Mode.
+
+Port: Hostinger provides it as `PORT`; the app reads `process.env.PORT` (default 4000).
+
+The server only calls `listen` when the file is run directly (`isMainModule`) or `pm_id` is set. If Hostinger loads the entry file through its own wrapper, the server would not listen, so also set `pm_id=1` in the environment variables as a safeguard.
 
 ### Step 3 — Environment variables (in the Hostinger panel)
 
@@ -83,13 +88,16 @@ The server only calls `listen` when the file is run directly (`isMainModule`) or
 | `ADMIN_USERNAME` | Admin login |
 | `ADMIN_PASSWORD_HASH` | Hash of the admin password (never the plain password) |
 | `NODE_ENV` | `production` |
+| `pm_id` | `1`. Safeguard so the server listens even if Hostinger loads the entry file itself |
 | `LOG_LEVEL` | Optional (`info` by default) |
+
+The build log prints `Environment: no .env file`. That is expected: there is no `.env` in the repo, so every variable must be defined in the panel.
 
 Never commit `.env*`. Never set `NODE_TLS_REJECT_UNAUTHORIZED=0` in production.
 
 ### Step 4 — Code settings to check before the first deploy
 
-1. **`allowedHosts`** in `angular.json` (SSR section) is `["localhost", "*.vercel.app"]`. Add the real domain (e.g. `www.mi-nuevo-portfolio.com`) and drop `*.vercel.app`, or SSR will reject requests.
+1. **`allowedHosts`** in `angular.json` (SSR section) is `["localhost", "wittybuilder.com", "www.wittybuilder.com"]`. Any other host gets a 400 from SSR. When the final domain replaces `wittybuilder.com`, add it there too.
 2. **`READ_ONLY_FS`** in `src/server.ts` is only on when `VERCEL` is set. On Hostinger the write endpoints (`/api/blog/save|delete|new`, `/api/cv/section`) will be active, and whatever they write is lost on the next deploy. Decide whether to keep them off in production (see `CONTEXT.md` §2).
 3. **`ACCOUNTING_URL`** in `src/app/site.ts` must point to the real accounting subdomain.
 
@@ -122,8 +130,10 @@ git push origin main
 
 | Symptom | Likely Cause | Fix |
 |---------|-------------|-----|
+| **503 and the build log says `Application type: not specified`, `Entry file: none`, `Mode: publish`** | Hostinger published `dist` as a static site and never started the Node server | Set Application type to Node.js, Entry file to `dist/portfolio/server/server.mjs`, and a mode that runs the app (see Step 2) |
 | Build fails on Hostinger | Missing devDependencies or wrong Node version | Use `npm install` (not `--omit=dev`) and Node 22 |
-| App does not respond / 502 | Server not listening (not launched as main module) or wrong port | Start with `npm run serve:ssr:portfolio`; make sure it uses `PORT` |
+| Build OK but 503 / 502 with the entry file set | Server not listening (loaded by a wrapper, not run as main module) or wrong port | Set `pm_id=1`; make sure the app uses `PORT`; check the runtime log for `Server listening on` |
+| `Cannot find module 'lmdb'` warnings in the build | Only the Angular build cache could not start | Harmless, ignore |
 | SSR returns 400 for the real domain | `allowedHosts` lacks the domain | Add it in `angular.json` and redeploy |
 | Chat returns 500 | `ANTHROPIC_API_KEY` missing | Add it in the Hostinger environment variables |
 | Admin login fails | `ADMIN_PASSWORD_HASH` or `JWT_SECRET` missing | Add them in the panel |

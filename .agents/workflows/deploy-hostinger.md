@@ -18,18 +18,22 @@ Hostinger's website service builds and publishes the site every time the configu
 
 1. In the Hostinger panel, create the site/Node.js app **from GitHub** and authorize access to `ai-with-ai/personal-page`.
 2. Select the branch to deploy (`main`) and enable automatic deploy on push.
-3. Fill in the build settings:
+3. Fill in the build settings (field names as printed in the Hostinger build log):
 
-   | Setting | Value |
-   |---------|-------|
-   | Root directory | `/` |
-   | Node.js | 22 / latest LTS |
-   | Install | `npm install` |
-   | Build | `npm run build` |
-   | Start | `npm run serve:ssr:portfolio` |
+   | Field | Value |
+   |-------|-------|
+   | Application type | **Node.js** (the log said `not specified`: nothing is started) |
+   | Runtime | **Node** 22 (the log auto-detected `Bun`) |
+   | Package manager | `npm` |
+   | Build command | `npm run build` |
+   | Output directory | `dist` |
+   | Entry file | `dist/portfolio/server/server.mjs` (the log said `none`) |
+   | Mode | One that runs the app, not `publish` (static copy to `public_html`) |
 
-4. Add the environment variables in the panel: `ANTHROPIC_API_KEY`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `NODE_ENV=production` (and optionally `LOG_LEVEL`). `PORT` is normally provided by Hostinger. **[confirmar]**
-5. Edit `angular.json` → `allowedHosts` (SSR): replace `*.vercel.app` with the real domain.
+   A build log with `Application type: not specified`, `Entry file: none` and `Mode: publish` ends in a **503**: the site is published as static files and no server runs. **[confirmar]** the exact panel labels to change these three.
+
+4. Add the environment variables in the panel: `ANTHROPIC_API_KEY`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `NODE_ENV=production`, and `pm_id=1` (safeguard so the server listens when Hostinger loads the entry file itself). Optionally `LOG_LEVEL`. `PORT` is normally provided by Hostinger. The log shows `no .env file`, which is expected. **[confirmar]**
+5. `angular.json` → `allowedHosts` (SSR) already lists `localhost`, `wittybuilder.com` and `www.wittybuilder.com`. Add the final domain when it changes.
 6. Check `ACCOUNTING_URL` in `src/app/site.ts`.
 
 ## Everyday flow
