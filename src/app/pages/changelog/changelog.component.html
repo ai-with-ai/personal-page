@@ -1,0 +1,9 @@
+<section class="min-h-screen py-24 px-6">
+  <div class="max-w-3xl mx-auto">
+    @if (error()) {
+      <p class="text-slate-400">{{ 'CHANGELOG.ERROR' | translate }}</p>
+    } @else {
+      <div class="prose" [innerHTML]="html()"></div>
+    }
+  </div>
+</section>

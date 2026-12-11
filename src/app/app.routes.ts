@@ -26,6 +26,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/chat/chat.component').then(m => m.ChatComponent),
   },
   {
+    path: 'news',
+    loadComponent: () => import('./pages/news/news.component').then(m => m.NewsComponent),
+  },
+  {
+    path: 'changelog',
+    loadComponent: () => import('./pages/changelog/changelog.component').then(m => m.ChangelogComponent),
+  },
+  {
     path: 'access',
     loadComponent: () => import('./pages/access/access.component').then(m => m.AccessComponent),
   },

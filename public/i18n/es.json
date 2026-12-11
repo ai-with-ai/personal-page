@@ -5,10 +5,12 @@
     "BLOG": "Blog",
     "CV": "CV",
     "ACCOUNTING": "Contabilidad",
-    "CHAT_CTA": "Chat con mi CV"
+    "CHAT_CTA": "Chat con mi CV",
+    "CHANGELOG": "Changelog"
   },
   "FOOTER": {
-    "MADE_WITH": "Hecho con Angular 21 + Claude API."
+    "MADE_WITH": "Hecho con Angular 21 + Claude API.",
+    "NEWS": "Novedades"
   },
   "HOME": {
     "BADGE": "Senior Software Engineer · Dublín",
@@ -272,5 +274,12 @@
     "DISCLAIMER": "Las respuestas son generadas por IA y pueden no ser 100% precisas.",
     "CONTACT_LINK": "Contactar en LinkedIn →",
     "ERROR_MSG": "Lo siento, el servicio de chat no está disponible en este momento. Puedes contactar a Carlos directamente en LinkedIn: linkedin.com/in/carlos-esteban-pena"
+  },
+  "NEWS": {
+    "TITLE": "Novedades",
+    "SUBTITLE": "Lo nuevo de la web."
+  },
+  "CHANGELOG": {
+    "ERROR": "No se pudo cargar el changelog. Vuelve a iniciar sesión."
   }
 }

@@ -8,6 +8,8 @@ description: Triggered when the user asks to deploy, publish, or ship the portfo
 This skill activates when the user wants to deploy the portfolio (`ai-with-ai/personal-page`) to any environment.
 
 > **Rule:** "deploy" means **local** (`npm start`, port 4200) unless the user explicitly asks for production.
+>
+> **Releasing to production** (version branch, tests, changelog, push to `main`, live checks) follows the `deploy-prod` skill in `.claude/skills/deploy-prod/SKILL.md`. This file stays as the reference for the Hostinger setup and troubleshooting.
 
 ## When to Activate
 

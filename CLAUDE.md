@@ -15,6 +15,13 @@ The private invoicing app lives in its own repo, **`ai-with-ai/accounting`** (My
 
 Details in `.agents/CONTEXT.md`.
 
+## Changelog, news and version (mandatory)
+
+- **`CHANGELOG.md`** (root, Spanish, technical, admin-only at `/changelog`): record **every significant change** to the app in the same commit that makes it, under the current version section (`## [<version>] — <date>`, groups Añadido / Cambiado / Corregido / Eliminado).
+- **`content/news/{es,en}.md`** (public at `/news`, "Novedades"): when a change is visible to visitors, add a short entry **in both languages**, written for a visitor (what they can now see or do), never technical details (no file names, deploy, refactors, security internals).
+- **Version** = release branch name `pp/<version>`. `scripts/build-site-meta.mjs` writes it to `src/app/version.ts` (committed) when building on a `pp/*` branch; production (built from `main`) shows the last merged one. Start a new `## [<version>]` section in `CHANGELOG.md` when a new `pp/*` branch starts.
+- `CHANGELOG.md` and the news are rendered at build time into `src/generated/` (gitignored). The changelog is imported only by `src/server.ts`, so it never reaches the browser bundle.
+
 ## Resources
 
 - Skills: `.agents/skills/`
@@ -29,6 +36,7 @@ Details in `.agents/CONTEXT.md`.
 ## Available Skills
 
 ### Portfolio-Specific
+- **deploy-prod** (`.claude/skills/deploy-prod/`, `/deploy-prod`) — Release to production: branch `pp/YY.MM.N`, build, tests, local SSR smoke test, CHANGELOG + Novedades, approval, commit, push to `main` (= Hostinger deploy) and live verification
 - **deploy** — Deploy locally (delegates to local-dev) or to production on Hostinger (automatic deploy from GitHub)
 - **local-dev** — Start and troubleshoot the local dev environment (Angular + Tailwind, http://localhost:4200)
 - **tailwind-v4-angular** — Tailwind CSS v4 setup with Angular 21 (CSS tokens, dark mode)

@@ -17,6 +17,7 @@ import { timingSafeEqual, createHash } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
 import { signToken, verifyToken, verifyAdmin } from './auth/token';
 import { buildCvContext, readCvSection, resolveLang } from './chat/cv-context';
+import { CHANGELOG_HTML } from './generated/changelog';
 import pino from 'pino';
 import pretty from 'pino-pretty';
 import { Writable } from 'node:stream';
@@ -485,6 +486,14 @@ app.delete('/api/logs', (req, res) => {
   logBuffer.length = 0;
   logger.info({}, 'Log buffer cleared by admin');
   res.json({ ok: true });
+});
+
+// ── Changelog (admin only) ────────────────────────────────────────────────────
+// CHANGELOG.md is rendered at build time into the server bundle only.
+
+app.get('/api/changelog', (req, res) => {
+  if (!verifyAdmin(bearer(req))) { res.status(401).json({ error: 'Unauthorized' }); return; }
+  res.json({ html: CHANGELOG_HTML });
 });
 
 // ── Static + Angular SSR ──────────────────────────────────────────────────────

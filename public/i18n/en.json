@@ -5,10 +5,12 @@
     "BLOG": "Blog",
     "CV": "CV",
     "ACCOUNTING": "Accounting",
-    "CHAT_CTA": "Chat with my CV"
+    "CHAT_CTA": "Chat with my CV",
+    "CHANGELOG": "Changelog"
   },
   "FOOTER": {
-    "MADE_WITH": "Built with Angular 21 + Claude API."
+    "MADE_WITH": "Built with Angular 21 + Claude API.",
+    "NEWS": "What's new"
   },
   "HOME": {
     "BADGE": "Senior Software Engineer · Worldwide",
@@ -272,5 +274,12 @@
     "DISCLAIMER": "Responses are AI-generated and may not be 100% accurate.",
     "CONTACT_LINK": "Contact on LinkedIn →",
     "ERROR_MSG": "Sorry, the chat service is currently unavailable. You can contact Carlos directly on LinkedIn: linkedin.com/in/carlos-esteban-pena"
+  },
+  "NEWS": {
+    "TITLE": "What's new",
+    "SUBTITLE": "What's new on the site."
+  },
+  "CHANGELOG": {
+    "ERROR": "Could not load the changelog. Please sign in again."
   }
 }

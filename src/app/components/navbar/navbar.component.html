@@ -6,8 +6,8 @@
   [class.border-white/10]="scrolled()">
   <nav class="mx-auto h-16 flex items-center justify-between max-w-6xl px-6" aria-label="Main navigation">
 
-    <a routerLink="/" class="font-bold text-xl text-white hover:text-primary-light transition-colors">
-      &lt;Carlos /&gt;
+    <a routerLink="/" class="shrink-0 rounded-md">
+      <img src="images/cep-terminal.svg" width="48" height="48" alt="Carlos Esteban Peña">
     </a>
 
     <!-- Desktop links -->
@@ -24,6 +24,11 @@
         </li>
       }
       @if (auth.isAuthenticated()) {
+        <li>
+          <a routerLink="/changelog" routerLinkActive="active" class="nav-link text-sm font-medium">
+            {{ 'NAV.CHANGELOG' | translate }}
+          </a>
+        </li>
         <li>
           <a [href]="accountingUrl" target="_blank" rel="noopener" class="nav-link text-sm font-medium">
             {{ 'NAV.ACCOUNTING' | translate }}
@@ -193,6 +198,10 @@
         </a>
       }
       @if (auth.isAuthenticated()) {
+        <a routerLink="/changelog" (click)="mobileOpen.set(false)" routerLinkActive="active"
+           class="nav-link block py-2 font-medium">
+          {{ 'NAV.CHANGELOG' | translate }}
+        </a>
         <a [href]="accountingUrl" target="_blank" rel="noopener" (click)="mobileOpen.set(false)"
            class="nav-link block py-2 font-medium">
           {{ 'NAV.ACCOUNTING' | translate }}

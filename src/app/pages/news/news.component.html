@@ -1,0 +1,9 @@
+<section class="min-h-screen py-24 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">{{ 'NEWS.TITLE' | translate }}</h1>
+      <p class="text-slate-400 text-lg">{{ 'NEWS.SUBTITLE' | translate }}</p>
+    </div>
+    <div class="prose" [innerHTML]="html()"></div>
+  </div>
+</section>
