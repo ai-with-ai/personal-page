@@ -1,128 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="title"><title id="title">CEP — Terminal con lluvia de código</title>
 <rect x="14" y="14" width="452" height="452" rx="44" fill="#4fc375"/>
-<rect x="17" y="17" width="446" height="446" rx="41" fill="#0a1610"/>
-<rect x="18" y="76" width="444" height="2" fill="#326a47"/>
-<circle cx="46" cy="47" r="5" fill="#8effa7"/>
-<circle cx="66" cy="47" r="5" fill="#44975e"/>
-<circle cx="86" cy="47" r="5" fill="#28563a"/>
-<text x="43" y="168" fill="#225236" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="43" y="200" fill="#34734a" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="43" y="232" fill="#225236" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="43" y="264" fill="#2a6240" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="43" y="296" fill="#225236" font-family="Consolas,monospace" font-size="32">:</text>
-<text x="43" y="328" fill="#34734a" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="43" y="360" fill="#34734a" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="43" y="392" fill="#2a6240" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="43" y="424" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="77" y="137" fill="#2a6240" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="77" y="169" fill="#34734a" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="77" y="201" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="77" y="233" fill="#225236" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="77" y="265" fill="#34734a" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="77" y="297" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="77" y="329" fill="#34734a" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="77" y="361" fill="#225236" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="77" y="393" fill="#2a6240" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="77" y="425" fill="#34734a" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="111" y="169" fill="#2a6240" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="111" y="201" fill="#1c422b" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="111" y="233" fill="#1c422b" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="111" y="265" fill="#1c422b" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="111" y="297" fill="#173724" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="111" y="329" fill="#2a6240" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="111" y="361" fill="#225236" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="111" y="393" fill="#34734a" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="111" y="425" fill="#225236" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="145" y="144" fill="#2a6240" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="145" y="176" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="145" y="208" fill="#234d32" font-family="Consolas,monospace" font-size="32">:</text>
-<text x="145" y="240" fill="#234d32" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="145" y="272" fill="#1c422b" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="145" y="304" fill="#173724" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="145" y="336" fill="#34734a" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="145" y="368" fill="#225236" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="145" y="400" fill="#34734a" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="145" y="432" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="179" y="177" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="179" y="209" fill="#1c422b" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="179" y="241" fill="#173724" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="179" y="273" fill="#173724" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="179" y="305" fill="#173724" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="179" y="337" fill="#2a6240" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="179" y="369" fill="#225236" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="179" y="401" fill="#2a6240" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="179" y="433" fill="#2a6240" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="213" y="147" fill="#2a6240" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="213" y="179" fill="#34734a" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="213" y="211" fill="#173724" font-family="Consolas,monospace" font-size="32">:</text>
-<text x="213" y="243" fill="#173724" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="213" y="275" fill="#173724" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="213" y="307" fill="#234d32" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="213" y="339" fill="#225236" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="213" y="371" fill="#225236" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="213" y="403" fill="#2a6240" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="213" y="435" fill="#225236" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="247" y="166" fill="#2a6240" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="247" y="198" fill="#173724" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="247" y="230" fill="#173724" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="247" y="262" fill="#234d32" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="247" y="294" fill="#1c422b" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="247" y="326" fill="#34734a" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="247" y="358" fill="#34734a" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="247" y="390" fill="#34734a" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="247" y="422" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="281" y="136" fill="#34734a" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="281" y="168" fill="#225236" font-family="Consolas,monospace" font-size="32">:</text>
-<text x="281" y="200" fill="#234d32" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="281" y="232" fill="#173724" font-family="Consolas,monospace" font-size="32">:</text>
-<text x="281" y="264" fill="#234d32" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="281" y="296" fill="#1c422b" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="281" y="328" fill="#34734a" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="281" y="360" fill="#34734a" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="281" y="392" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="281" y="424" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="315" y="162" fill="#225236" font-family="Consolas,monospace" font-size="32">:</text>
-<text x="315" y="194" fill="#225236" font-family="Consolas,monospace" font-size="32">:</text>
-<text x="315" y="226" fill="#173724" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="315" y="258" fill="#1c422b" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="315" y="290" fill="#1c422b" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="315" y="322" fill="#34734a" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="315" y="354" fill="#34734a" font-family="Consolas,monospace" font-size="32">:</text>
-<text x="315" y="386" fill="#2a6240" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="315" y="418" fill="#2a6240" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="349" y="134" fill="#2a6240" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="349" y="166" fill="#34734a" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="349" y="198" fill="#173724" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="349" y="230" fill="#234d32" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="349" y="262" fill="#1c422b" font-family="Consolas,monospace" font-size="32">:</text>
-<text x="349" y="294" fill="#234d32" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="349" y="326" fill="#34734a" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="349" y="358" fill="#34734a" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="349" y="390" fill="#34734a" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="349" y="422" fill="#2a6240" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="383" y="123" fill="#225236" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="383" y="155" fill="#225236" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="383" y="187" fill="#2a6240" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="383" y="219" fill="#34734a" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="383" y="251" fill="#34734a" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="383" y="283" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="383" y="315" fill="#2a6240" font-family="Consolas,monospace" font-size="32">1</text>
-<text x="383" y="347" fill="#2a6240" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="383" y="379" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="383" y="411" fill="#225236" font-family="Consolas,monospace" font-size="32">0</text>
-<text x="417" y="157" fill="#2a6240" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="417" y="189" fill="#34734a" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="417" y="221" fill="#34734a" font-family="Consolas,monospace" font-size="32">+</text>
-<text x="417" y="253" fill="#225236" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="417" y="285" fill="#2a6240" font-family="Consolas,monospace" font-size="32">{</text>
-<text x="417" y="317" fill="#34734a" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="417" y="349" fill="#2a6240" font-family="Consolas,monospace" font-size="32">:</text>
-<text x="417" y="381" fill="#2a6240" font-family="Consolas,monospace" font-size="32">}</text>
-<text x="417" y="413" fill="#2a6240" font-family="Consolas,monospace" font-size="32">{</text>
+<rect x="32" y="32" width="416" height="416" rx="26" fill="#0a1610"/>
+<rect x="32" y="76" width="416" height="14" fill="#4b9d65"/>
+<circle cx="57" cy="52" r="8" fill="#8effa7"/>
+<circle cx="83" cy="52" r="8" fill="#44975e"/>
+<circle cx="109" cy="52" r="8" fill="#28563a"/>
+<text x="45" y="156" fill="#2a6240" font-family="Consolas,monospace" font-size="46.08">0</text>
+<text x="45" y="223" fill="#2a6240" font-family="Consolas,monospace" font-size="46.08">0</text>
+<text x="45" y="290" fill="#225236" font-family="Consolas,monospace" font-size="46.08">{</text>
+<text x="45" y="357" fill="#2a6240" font-family="Consolas,monospace" font-size="46.08">{</text>
+<text x="45" y="424" fill="#225236" font-family="Consolas,monospace" font-size="46.08">:</text>
+<text x="110" y="180" fill="#34734a" font-family="Consolas,monospace" font-size="46.08">1</text>
+<text x="110" y="247" fill="#234b32" font-family="Consolas,monospace" font-size="46.08">0</text>
+<text x="110" y="314" fill="#1c402a" font-family="Consolas,monospace" font-size="46.08">{</text>
+<text x="110" y="381" fill="#225236" font-family="Consolas,monospace" font-size="46.08">0</text>
+<text x="175" y="148" fill="#225236" font-family="Consolas,monospace" font-size="46.08">{</text>
+<text x="175" y="215" fill="#234b32" font-family="Consolas,monospace" font-size="46.08">:</text>
+<text x="175" y="282" fill="#234b32" font-family="Consolas,monospace" font-size="46.08">0</text>
+<text x="175" y="349" fill="#225236" font-family="Consolas,monospace" font-size="46.08">0</text>
+<text x="175" y="416" fill="#225236" font-family="Consolas,monospace" font-size="46.08">}</text>
+<text x="240" y="171" fill="#34734a" font-family="Consolas,monospace" font-size="46.08">0</text>
+<text x="240" y="238" fill="#173823" font-family="Consolas,monospace" font-size="46.08">0</text>
+<text x="240" y="305" fill="#234b32" font-family="Consolas,monospace" font-size="46.08">{</text>
+<text x="240" y="372" fill="#225236" font-family="Consolas,monospace" font-size="46.08">+</text>
+<text x="240" y="439" fill="#2a6240" font-family="Consolas,monospace" font-size="46.08">0</text>
+<text x="305" y="153" fill="#34734a" font-family="Consolas,monospace" font-size="46.08">+</text>
+<text x="305" y="220" fill="#1c402a" font-family="Consolas,monospace" font-size="46.08">{</text>
+<text x="305" y="287" fill="#1c402a" font-family="Consolas,monospace" font-size="46.08">}</text>
+<text x="305" y="354" fill="#2a6240" font-family="Consolas,monospace" font-size="46.08">}</text>
+<text x="305" y="421" fill="#34734a" font-family="Consolas,monospace" font-size="46.08">1</text>
+<text x="370" y="184" fill="#2a6240" font-family="Consolas,monospace" font-size="46.08">1</text>
+<text x="370" y="251" fill="#2a6240" font-family="Consolas,monospace" font-size="46.08">{</text>
+<text x="370" y="318" fill="#34734a" font-family="Consolas,monospace" font-size="46.08">1</text>
+<text x="370" y="385" fill="#225236" font-family="Consolas,monospace" font-size="46.08">+</text>
 <polyline points="53,226 72,244 53,262" fill="none" stroke="#8effa7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="156,209 142,200 120,200 105,211 99,228 99,260 105,277 120,288 142,288 156,279" fill="none" stroke="#8effa7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="249,200 194,200 194,288 249,288" fill="none" stroke="#8effa7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="195,243 239,243" fill="none" stroke="#8effa7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="286,288 286,200 324,200 339,207 345,222 345,233 338,247 324,252 286,252" fill="none" stroke="#8effa7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="156,209 142,200 120,200 105,211 99,228 99,260 105,277 120,288 142,288 156,279" fill="none" stroke="#8effa7" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="249,200 194,200 194,288 249,288" fill="none" stroke="#8effa7" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="195,243 239,243" fill="none" stroke="#8effa7" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="286,288 286,200 324,200 339,207 345,222 345,233 338,247 324,252 286,252" fill="none" stroke="#8effa7" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="373" y="278" width="47" height="8" rx="2" fill="#8effa7"/>
 </svg>

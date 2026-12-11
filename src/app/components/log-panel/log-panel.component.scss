@@ -1,6 +1,6 @@
 .log-panel {
   position: fixed;
-  top: 64px;
+  top: var(--site-header-height);
   right: 0;
   bottom: 0;
   z-index: 200;

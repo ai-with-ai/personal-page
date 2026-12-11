@@ -5,6 +5,12 @@ Las novedades para visitantes van aparte, en `content/news/{es,en}.md` (`/news`)
 
 La versión coincide con la rama de release `pp/<versión>`.
 
+## [26.12.2] — 2026-12-11
+
+### Cambiado
+- Cabecera más alta: nueva variable CSS `--site-header-height` (5rem, en `src/styles.css`) en lugar del `h-16`/`64px` fijo. La usan la cabecera, el `padding-top` del `<main>` (`app.html`), el panel de logs y la barra del editor del blog.
+- Logo rediseñado (`public/images/cep-terminal.svg`, terminal con lluvia de código), ahora a 60 px, y nuevo `favicon.ico`.
+
 ## [26.12.1] — 2026-12-11
 
 ### Añadido
