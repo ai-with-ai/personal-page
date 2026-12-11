@@ -184,9 +184,14 @@ Hostinger takes about a minute. Wait, then check:
 for p in / /projects /blog /cv /chat /news; do
   echo "$p $(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://wittybuilder.com$p)"
 done
-curl -s --max-time 20 https://wittybuilder.com/ | grep -o 'v[0-9][0-9]\.[0-9]*\.[0-9]*' | head -1   # must be the new version
+curl -s --max-time 20 https://wittybuilder.com/ | grep -o 'v[0-9][0-9]\.[0-9]*\.[0-9]*' | head -1   # new version (only if SSR works)
+main=$(curl -s https://wittybuilder.com/ | grep -o 'main-[A-Z0-9]*\.js' | head -1)
+curl -s https://wittybuilder.com/$main | grep -o '[0-9][0-9]\.[0-9][0-9]\.[0-9]*' | head -1        # new version in the JS bundle (always)
 echo "api/changelog: $(curl -s -o /dev/null -w '%{http_code}' https://wittybuilder.com/api/changelog)"   # 401
+echo "html: $(curl -s https://wittybuilder.com/ | wc -c) bytes"   # ~11 KB = CSR fallback (no SSR), ~54 KB = SSR
 ```
+
+The bundle check is the reliable deploy signal: it works even when SSR falls back to CSR.
 
 If the old version still shows, the deploy is probably still running: wait and retry once or twice. If it stays old, the build failed: ask the user for the Hostinger build log (Despliegues).
 
@@ -195,6 +200,7 @@ If the old version still shows, the deploy is probably still running: wait and r
 | 503, runtime log "App did not call listen() within 3 seconds" | Entry file is not `start.mjs` | Panel: preset **Express**, entry file **`start.mjs`** |
 | 503, build log `Entry file: none`, `Mode: publish` | Preset is Angular (static) | Preset Express, entry file `start.mjs` |
 | 400 "URL with hostname ... is not allowed" | Host not in `allowedHosts` | Add it in `angular.json`. The `*.hostingersite.com` preview/cache requests can be ignored |
+| Pages 200 but the HTML is ~11 KB without `<app-footer>` (it is `index.csr.html`) | Angular SSR fell back to client rendering, most likely because the host it sees behind Hostinger's proxy is not in `allowedHosts` | Visitors still see the page; SEO and link previews get an empty shell. Read the runtime log for the hostname, then fix `allowedHosts` / proxy host handling. **Open as of 26.12.2** |
 | Runtime log "Missing environment variables" | Panel variables missing | Add them in Variables de entorno and redeploy |
 | Chat or login fail, pages fine | `ANTHROPIC_API_KEY` / `JWT_SECRET` / `ADMIN_*` wrong | Check the panel values |
 

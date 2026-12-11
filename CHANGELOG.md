@@ -5,6 +5,11 @@ Las novedades para visitantes van aparte, en `content/news/{es,en}.md` (`/news`)
 
 La versión coincide con la rama de release `pp/<versión>`.
 
+## [26.12.3] — 2026-12-11
+
+### Corregido
+- Vulnerabilidades de dependencias (escaneo de Hostinger: 45; `npm audit`: 16 → 0). `@anthropic-ai/sdk` `^0.90.0` → `^0.91.1`. Las transitivas (`tar`, `undici`, `css-what`, `minimatch`, `glob`, `@sigstore/core`, `@sigstore/verify`) se fuerzan con `overrides` en `package.json`. Vienen de `@angular/cli` y `@angular/build`, cuyo arreglo oficial exigiría Angular 22. Revisar y quitar los `overrides` al migrar a Angular 22.
+
 ## [26.12.2] — 2026-12-11
 
 ### Cambiado
